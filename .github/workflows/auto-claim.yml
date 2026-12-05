@@ -13,3 +13,5 @@ jobs:
         with:
           node-version: '20'
       - run: node claim.js
+        env:
+          EVO_UUID: ${{ secrets.EVO_UUID }}
