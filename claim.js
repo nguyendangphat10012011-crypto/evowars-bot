@@ -4,7 +4,9 @@ const PACKS = [
     { id: 3, name: 'Gems Free (32)' }
 ];
 
-async function claimAll() {
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+async function claimOnce(minute) {
     const tasks = PACKS.map(async (pack) => {
         try {
             const res = await fetch(`https://master.evo.pixelhorns.com/api/client/user/collectibles/claim/pack/${pack.id}`, {
@@ -17,9 +19,9 @@ async function claimAll() {
                 body: `uuid=${UUID}`
             });
             const text = await res.text();
-            return `[${pack.name}] Status ${res.status} -> ${text}`;
+            return `[Phút ${minute} - ${pack.name}] Status ${res.status} -> ${text}`;
         } catch (err) {
-            return `[${pack.name}] Lỗi: ${err.message}`;
+            return `[Phút ${minute} - ${pack.name}] Lỗi: ${err.message}`;
         }
     });
 
@@ -27,4 +29,11 @@ async function claimAll() {
     console.log(results.join('\n'));
 }
 
-claimAll();
+async function main() {
+    for (let i = 1; i <= 5; i++) {
+        await claimOnce(i);
+        if (i < 5) await sleep(60000); // Nghỉ 60 giây giữa mỗi lần bắn
+    }
+}
+
+main();
