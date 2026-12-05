@@ -1,4 +1,4 @@
-const UUID = '52a20b97-cace-47e4-8c31-efd002ea1598';
+const UUID = process.env.EVO_UUID;
 const PACKS = [
     { id: 1, name: 'Gold Free (40,000)' },
     { id: 3, name: 'Gems Free (32)' }
