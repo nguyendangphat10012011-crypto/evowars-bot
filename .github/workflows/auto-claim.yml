@@ -1,8 +1,13 @@
-name: Auto Claim Evowars
+name: Auto Claim EvoWars
+
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '*/30 * * * *' # Cứ 30 phút gọi 1 phiên mới (mỗi phiên chạy 6 lần x 5 phút)
   workflow_dispatch:
+
+concurrency:
+  group: evowars-claim-bot
+  cancel-in-progress: false
 
 jobs:
   claim:
